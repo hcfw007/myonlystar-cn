@@ -14,3 +14,7 @@
 
 # Ignore MDX files
 *.mdx
+
+# Generated static sub-apps and search index
+public/apps/**
+public/pagefind/**

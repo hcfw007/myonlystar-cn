@@ -1,0 +1,8 @@
+[submodule "submodules/math-machina"]
+	path = submodules/math-machina
+	url = https://github.com/hcfw007/math-machina.git
+	branch = main
+[submodule "submodules/math-sprout-kids"]
+	path = submodules/math-sprout-kids
+	url = https://github.com/hcfw007/math-sprout-kids.git
+	branch = main

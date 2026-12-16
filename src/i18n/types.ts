@@ -3,6 +3,9 @@ export interface UIStrings {
     home: string;
     posts: string;
     tags: string;
+    labs: string;
+    mathMachina: string;
+    mathSprout: string;
     about: string;
     archives: string;
     search: string;

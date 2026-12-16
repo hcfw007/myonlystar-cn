@@ -1,0 +1,241 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+import { getAssetPath } from "@/utils/withBase";
+
+export type LabAppId = "math-machina" | "math-sprout";
+
+type Props = {
+  activeApp: LabAppId;
+};
+
+const { activeApp } = Astro.props;
+
+const LAB_APPS: Record<
+  LabAppId,
+  {
+    id: LabAppId;
+    name: string;
+    englishName: string;
+    summary: string;
+    appUrl: string;
+    stageBg: string;
+  }
+> = {
+  "math-machina": {
+    id: "math-machina",
+    name: "高数直觉工坊",
+    englishName: "Math Machina",
+    summary:
+      "用拖拽积木与 60 FPS 实时空间/物理动画重新发明线性代数、微积分、概率统计与傅里叶变换。",
+    appUrl: getAssetPath("apps/math-machina/index.html"),
+    stageBg: "#090e1c",
+  },
+  "math-sprout": {
+    id: "math-sprout",
+    name: "数感奇幻乐园",
+    englishName: "Math Sprout",
+    summary:
+      "面向小朋友与平板触屏的绘本风数学启蒙：怪兽料理分数、魔法等式天平与方格几何拼图。",
+    appUrl: getAssetPath("apps/math-sprout/index.html"),
+    stageBg: "#fffbf2",
+  },
+};
+
+const current = LAB_APPS[activeApp];
+---
+
+<Layout
+  title={`${current.name} · 工坊 | ${config.site.title}`}
+  description={current.summary}
+>
+  <Header />
+
+  <main id="main-content" class="flex-1 pb-8">
+    <section class="app-layout pt-7 pb-5 sm:pt-9">
+      <div
+        class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+      >
+        <div>
+          <p class="eyebrow">互动数学工坊 · 纯前端本地运行</p>
+          <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+            {current.name}
+            <span
+              class="text-muted-foreground ms-2 text-sm font-normal tracking-normal sm:text-base"
+            >
+              {current.englishName}
+            </span>
+          </h1>
+          <p
+            class="text-muted-foreground mt-2 max-w-[44rem] text-sm leading-relaxed"
+          >
+            {current.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="lab-fullscreen-toggle"
+            type="button"
+            class="border-border bg-background hover:bg-muted/70 text-foreground inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium tracking-wide transition-colors"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              class="size-3.5"
+            >
+              <path
+                d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+            <span>沉浸全屏</span>
+          </button>
+
+          <a
+            href={current.appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border-border bg-background hover:bg-muted/70 text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium tracking-wide transition-colors"
+          >
+            <span>新窗口打开</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互动舞台容器（与博客 app-layout 严格同宽对齐） -->
+    <section id="lab-stage-shell" data-fullscreen="false" class="app-layout">
+      <!-- 仅在沉浸全屏时显示的顶部精简条 -->
+      <div
+        id="lab-fullscreen-bar"
+        class="border-border bg-background/95 hidden items-center justify-between gap-3 border-b px-4 py-2 backdrop-blur-md"
+      >
+        <div class="flex items-center gap-2 text-xs font-medium">
+          <span class="text-foreground">{current.name}</span>
+          <span class="text-muted-foreground hidden sm:inline">
+            · {current.englishName}
+          </span>
+        </div>
+        <button
+          id="lab-fullscreen-exit"
+          type="button"
+          class="border-border bg-background hover:bg-muted text-foreground inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+        >
+          <span>退出全屏 (Esc)</span>
+        </button>
+      </div>
+
+      <div
+        id="lab-stage-card"
+        class="border-border overflow-hidden rounded-xl border shadow-sm"
+        style={`background:${current.stageBg}`}
+      >
+        <iframe
+          id="lab-stage-frame"
+          data-base-src={current.appUrl}
+          src={current.appUrl}
+          title={`${current.name} (${current.englishName})`}
+          class="block h-[calc(100svh-13.5rem)] min-h-[760px] w-full border-0"
+          style={`background:${current.stageBg}`}
+          allow="clipboard-write; fullscreen"
+          loading="eager"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <p class="app-layout text-muted-foreground mt-4 text-xs leading-relaxed">
+      提示：闯关进度与设置自动保存在当前浏览器本地（localStorage），无需登录；支持在应用内生成沙盒或家长自定义谜题链接直接分享。
+    </p>
+  </main>
+
+  <Footer noMarginTop />
+</Layout>
+
+<script>
+  let cleanupLabPage: (() => void) | null = null;
+
+  function initLabShowcase() {
+    cleanupLabPage?.();
+    cleanupLabPage = null;
+
+    const shell = document.querySelector<HTMLElement>("#lab-stage-shell");
+    const card = document.querySelector<HTMLElement>("#lab-stage-card");
+    const frame = document.querySelector<HTMLIFrameElement>("#lab-stage-frame");
+    const toggleBtn = document.querySelector<HTMLButtonElement>(
+      "#lab-fullscreen-toggle"
+    );
+    const exitBtn = document.querySelector<HTMLButtonElement>(
+      "#lab-fullscreen-exit"
+    );
+    const fsBar = document.querySelector<HTMLElement>("#lab-fullscreen-bar");
+
+    if (!shell || !card || !frame || !toggleBtn || !exitBtn || !fsBar) return;
+
+    // 透传外部 URL 查询参数（如 ?puzzle=... 或 ?kidspuzzle=...）到内嵌 iframe
+    const baseSrc = frame.dataset.baseSrc;
+    if (baseSrc && window.location.search) {
+      const targetSrc = `${baseSrc}${window.location.search}`;
+      if (frame.getAttribute("src") !== targetSrc) {
+        frame.setAttribute("src", targetSrc);
+      }
+    }
+
+    const setFullscreen = (enabled: boolean) => {
+      shell.dataset.fullscreen = enabled ? "true" : "false";
+      if (enabled) {
+        shell.className =
+          "fixed inset-0 z-50 flex flex-col bg-background p-0 w-full max-w-none";
+        fsBar.classList.remove("hidden");
+        fsBar.classList.add("flex");
+        card.className = "flex-1 overflow-hidden border-0 rounded-none";
+        frame.className = "block h-full w-full border-0";
+        document.body.style.overflow = "hidden";
+      } else {
+        shell.className = "app-layout";
+        fsBar.classList.add("hidden");
+        fsBar.classList.remove("flex");
+        card.className =
+          "border-border overflow-hidden rounded-xl border shadow-sm";
+        frame.className =
+          "block h-[calc(100svh-13.5rem)] min-h-[760px] w-full border-0";
+        document.body.style.overflow = "";
+      }
+    };
+
+    const handleToggle = () => {
+      const isFs = shell.dataset.fullscreen === "true";
+      setFullscreen(!isFs);
+    };
+    const handleExit = () => setFullscreen(false);
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && shell.dataset.fullscreen === "true") {
+        setFullscreen(false);
+      }
+    };
+
+    toggleBtn.addEventListener("click", handleToggle);
+    exitBtn.addEventListener("click", handleExit);
+    window.addEventListener("keydown", handleKeydown);
+
+    cleanupLabPage = () => {
+      toggleBtn.removeEventListener("click", handleToggle);
+      exitBtn.removeEventListener("click", handleExit);
+      window.removeEventListener("keydown", handleKeydown);
+      document.body.style.overflow = "";
+    };
+  }
+
+  document.addEventListener("astro:page-load", initLabShowcase);
+  document.addEventListener("astro:before-swap", () => {
+    cleanupLabPage?.();
+    cleanupLabPage = null;
+  });
+</script>

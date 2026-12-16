@@ -31,6 +31,10 @@ const isActive = (path: string) => {
   const pathArray = path.split("/").filter(p => p.trim());
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+const isMathSprout = currentPath.startsWith("/labs/math-sprout");
+const isMathMachina =
+  currentPath === "/labs" || currentPath.startsWith("/labs/math-machina");
 ---
 
 <a
@@ -94,6 +98,112 @@ const isActive = (path: string) => {
           >
             {t.nav.tags}
           </a>
+        </li>
+        <li class="group/labs relative col-span-2 sm:col-auto">
+          <a
+            href={getRelativeLocaleUrl(locale, "labs/math-machina")}
+            class:list={[
+              "text-muted-foreground hover:text-foreground flex items-center justify-between gap-1 px-3 py-2.5 text-sm tracking-wide transition-colors sm:inline-flex sm:px-0 sm:py-0",
+              { "active-nav": isActive("/labs") },
+            ]}
+          >
+            <span>{t.nav.labs}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              class="hidden size-3.5 opacity-60 transition-transform duration-150 sm:inline-block sm:group-focus-within/labs:rotate-180 sm:group-hover/labs:rotate-180"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+
+          <!-- 桌面端下拉 Subtabs -->
+          <div
+            class="invisible absolute top-full left-1/2 z-50 hidden -translate-x-1/2 translate-y-1 pt-2.5 opacity-0 transition-all duration-150 sm:block sm:group-focus-within/labs:visible sm:group-focus-within/labs:translate-y-0 sm:group-focus-within/labs:opacity-100 sm:group-hover/labs:visible sm:group-hover/labs:translate-y-0 sm:group-hover/labs:opacity-100"
+          >
+            <ul
+              class="border-border bg-background/95 w-60 rounded-lg border p-1.5 shadow-lg backdrop-blur-md"
+            >
+              <li>
+                <a
+                  href={getRelativeLocaleUrl(locale, "labs/math-machina")}
+                  class:list={[
+                    "hover:bg-muted/70 hover:text-foreground block rounded-md px-3 py-2 transition-colors",
+                    isMathMachina
+                      ? "bg-muted text-accent"
+                      : "text-muted-foreground",
+                  ]}
+                >
+                  <span class="block text-sm font-medium">
+                    {t.nav.mathMachina}
+                  </span>
+                  <span
+                    class="text-muted-foreground mt-0.5 block text-[11px] leading-snug"
+                  >
+                    线代 · 微积分 · 概率 · 傅里叶（60 关）
+                  </span>
+                </a>
+              </li>
+              <li class="mt-0.5">
+                <a
+                  href={getRelativeLocaleUrl(locale, "labs/math-sprout")}
+                  class:list={[
+                    "hover:bg-muted/70 hover:text-foreground block rounded-md px-3 py-2 transition-colors",
+                    isMathSprout
+                      ? "bg-muted text-accent"
+                      : "text-muted-foreground",
+                  ]}
+                >
+                  <span class="block text-sm font-medium">
+                    {t.nav.mathSprout}
+                  </span>
+                  <span
+                    class="text-muted-foreground mt-0.5 block text-[11px] leading-snug"
+                  >
+                    分数料理 · 魔法天平 · 几何拼图（36 关）
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 移动端展开菜单内 Subtabs -->
+          <ul
+            class="border-border ms-3 mb-1 space-y-0.5 border-s ps-2.5 sm:hidden"
+          >
+            <li>
+              <a
+                href={getRelativeLocaleUrl(locale, "labs/math-machina")}
+                class:list={[
+                  "hover:text-foreground block rounded px-2 py-1.5 text-xs tracking-wide transition-colors",
+                  isMathMachina
+                    ? "text-accent font-medium"
+                    : "text-muted-foreground",
+                ]}
+              >
+                {t.nav.mathMachina}
+              </a>
+            </li>
+            <li>
+              <a
+                href={getRelativeLocaleUrl(locale, "labs/math-sprout")}
+                class:list={[
+                  "hover:text-foreground block rounded px-2 py-1.5 text-xs tracking-wide transition-colors",
+                  isMathSprout
+                    ? "text-accent font-medium"
+                    : "text-muted-foreground",
+                ]}
+              >
+                {t.nav.mathSprout}
+              </a>
+            </li>
+          </ul>
         </li>
         <li class="col-span-2 sm:col-auto">
           <a

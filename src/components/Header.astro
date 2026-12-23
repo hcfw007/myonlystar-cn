@@ -7,7 +7,7 @@ import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import LinkButton from "./LinkButton.astro";
-import { stripBase, stripLocale } from "@/utils/withBase";
+import { getAssetPath, stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -51,11 +51,21 @@ const isMathMachina =
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="group flex flex-col gap-2 leading-none"
+      class="group flex items-center gap-2.5 leading-none sm:gap-3"
     >
-      <span class="eyebrow">{site.author}</span>
-      <span class="text-2xl font-bold tracking-tight">
-        {site.title}
+      <img
+        src={getAssetPath("favicon.svg")}
+        alt=""
+        width="48"
+        height="48"
+        aria-hidden="true"
+        class="size-10 shrink-0 scheme-light select-none sm:size-12 dark:scheme-dark"
+      />
+      <span class="flex flex-col gap-2">
+        <span class="eyebrow">{site.author}</span>
+        <span class="text-2xl font-bold tracking-tight">
+          {site.title}
+        </span>
       </span>
     </a>
 
